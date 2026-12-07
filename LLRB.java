@@ -130,3 +130,108 @@ public class LLRB<Key extends Comparable<Key>, Value> {
             visualize(x.right, level - 1);
         }
     }
+
+    public static void main(String[] args) {
+        LLRB<Integer, String> tree = new LLRB<>();
+        System.out.println(tree.isEmpty()); // true
+        System.out.println(tree.size()); // 0
+        System.out.println(tree.get(3)); // null
+        System.out.println(tree.contains(3)); // false
+        System.out.println(tree.totalHeight()); // -1
+        tree.visualize(); // Empty tree
+
+        tree.put(3, "a");
+        System.out.println(tree.isEmpty()); // false
+        System.out.println(tree.size()); // 1
+        System.out.println(tree.get(3)); // a
+        System.out.println(tree.contains(3)); // true
+        System.out.println(tree.totalHeight()); // 0
+        tree.visualize(); // Black 3
+
+        tree.put(1, "b");
+        System.out.println(tree.totalHeight()); // 1
+        tree.visualize(); // Black 3 with Red 1 on the next level
+
+        tree.put(2, "c");
+        tree.put(5, "e");
+        System.out.println(tree.size()); // 4
+        System.out.println(tree.get(3)); // a
+        System.out.println(tree.get(1)); // b
+        System.out.println(tree.get(2)); // c
+        System.out.println(tree.get(5)); // e
+        System.out.println(tree.get(9)); // null
+        System.out.println(tree.contains(9)); // false
+        System.out.println(tree.totalHeight()); // 2
+        tree.visualize();
+        // Level 0: Black 2
+        // Level 1: Black 1, Black 5
+        // Level 2: Red 3
+
+        tree.put(2, "updated");
+        System.out.println(tree.get(2)); // updated
+        System.out.println(tree.size()); // 4
+        System.out.println(tree.totalHeight()); // 2
+        tree.visualize(); // Same keys and colors as before
+        System.out.println(tree.size()); // 4
+        System.out.println(tree.get(2)); // updated
+
+        int[][] orders = {{1, 2, 3}, {3, 2, 1}, {3, 1, 2}, {1, 3, 2}};
+        for (int i = 0; i < orders.length; i++) {
+            LLRB<Integer, Integer> rotation = new LLRB<>();
+            for (int key : orders[i]) {
+                rotation.put(key, key * 10);
+            }
+            System.out.println(rotation.size()); // 3
+            System.out.println(rotation.totalHeight()); // 1
+            for (int key = 1; key <= 3; key++) {
+                System.out.println(rotation.get(key)); // 10, 20, 30
+            }
+            rotation.visualize();
+            // Level 0: Black 2
+            // Level 1: Black 1, Black 3
+        }
+
+        LLRB<String, Integer> letters = new LLRB<>();
+        String[] keys = {"E", "C", "T", "A"};
+        for (int i = 0; i < keys.length; i++) {
+            letters.put(keys[i], i);
+        }
+        System.out.println(letters.size()); // 4
+        System.out.println(letters.get("A")); // 3
+        System.out.println(letters.contains("T")); // true
+        System.out.println(letters.contains("Z")); // false
+        System.out.println(letters.totalHeight()); // 2
+        letters.visualize();
+        // Level 0: Black E
+        // Level 1: Black C, Black T
+        // Level 2: Red A
+
+        LLRB<Integer, Integer> ascending = new LLRB<>();
+        LLRB<Integer, Integer> descending = new LLRB<>();
+        for (int i = 1; i <= 1000; i++) {
+            ascending.put(i, i);
+            descending.put(1001 - i, 1001 - i);
+        }
+        System.out.println(ascending.size()); // 1000
+        System.out.println(descending.size()); // 1000
+        System.out.println(ascending.totalHeight()); // 9
+        System.out.println(descending.totalHeight()); // 14
+        boolean correct = true;
+        for (int i = 1; i <= 1000; i++) {
+            if (!Integer.valueOf(i).equals(ascending.get(i))) correct = false;
+            if (!Integer.valueOf(i).equals(descending.get(i))) correct = false;
+        }
+        System.out.println(correct); // true
+
+        LLRB<Integer, Integer> levels = new LLRB<>();
+        for (int i = 1; i <= 15; i++) {
+            levels.put(i, 0);
+        }
+        System.out.println(levels.totalHeight()); // 3
+        levels.visualize();
+        // Level 0: Black 8
+        // Level 1: Black 4, Black 12
+        // Level 2: Black 2, Black 6, Black 10, Black 14
+        // Level 3: Black 1, Black 3, Black 5, Black 7, Black 9, Black 11, Black 13, Black 15
+    }
+}
