@@ -147,35 +147,67 @@ public class BST<Key extends Comparable<Key>, Value> {
 
     public static void main(String[] args) {
         BST<Integer, String> bst = new BST<>();
-        System.out.println(bst.isEmpty());
-        System.out.println(bst.size());
+        System.out.println(bst.isEmpty()); // true
+        System.out.println(bst.size()); // 0
+        System.out.println(bst.height()); // -1
+        System.out.println(bst.get(3)); // null
+        System.out.println(bst.contains(3)); // false
         bst.printKeys();
         bst.balance();
         bst.delete(3);
+        System.out.println(bst.height()); // -1
+
         bst.put(3, "a");
+        System.out.println(bst.height()); // 0
         bst.put(1, "b");
+        System.out.println(bst.height()); // 1
         bst.put(2, "c");
         bst.put(5, "e");
-        System.out.println(bst.size());
-        System.out.println(bst.contains(1));
-        System.out.println(bst.contains(2));
-        System.out.println(bst.isEmpty());
-        System.out.println(bst.get(3));
-        System.out.println(bst.get(2));
-        System.out.println(bst.contains(5));
+        System.out.println(bst.height()); // 2
+        System.out.println(bst.size()); // 4
+        System.out.println(bst.isEmpty()); // false
+        System.out.println(bst.get(2)); // c
+        System.out.println(bst.contains(5)); // true
+        System.out.println(bst.contains(9)); // false
+
+        bst.put(2, "updated");
+        System.out.println(bst.get(2)); // updated
+        System.out.println(bst.size()); // 4
+        System.out.println(bst.height()); // 2
         bst.delete(3);
+        System.out.println(bst.contains(3)); // false
+        System.out.println(bst.size()); // 3
+        System.out.println(bst.height()); // 2
         bst.delete(3);
-        System.out.println(bst.contains(3));
-        System.out.println(bst.size());
-        Integer[] keys = new Integer[5];
-        System.out.println(bst.treeify(keys));
-        bst.treeify(keys).printKeys();
-        bst.printKeys();
-        for (int i = 0; i < keys.length; i++) {
-            keys[i] = i;
-        }
-        System.out.println(bst.treeify(keys));
-        bst.treeify(keys).printKeys();
+        System.out.println(bst.size()); // 3
         bst.balance();
+        System.out.println(bst.height()); // 1
+        System.out.println(bst.get(2)); // updated
+        bst.delete(1);
+        bst.delete(5);
+        System.out.println(bst.height()); // 0
+        bst.delete(2);
+        System.out.println(bst.height()); // -1
+        System.out.println(bst.isEmpty()); // true
+
+        BST<Integer, Integer> ascending = new BST<>();
+        BST<Integer, Integer> descending = new BST<>();
+        for (int i = 1; i <= 7; i++) {
+            ascending.put(i, 0);
+            descending.put(8 - i, 0);
+        }
+        System.out.println(ascending.height()); // 6
+        System.out.println(descending.height()); // 6
+        ascending.balance();
+        System.out.println(ascending.height()); // 2
+
+        Integer[] keys = {4, 2, 6, 1, 3, 5, 7, 4};
+        BST<Integer, Integer> tree = ascending.treeify(keys);
+        System.out.println(tree.height()); // 2
+        System.out.println(tree.size()); // 7
+        for (int i = 1; i <= 7; i++) {
+            System.out.println(tree.get(i)); // 0
+        }
+        tree.printKeys(); // 1 through 7
     }
 }
