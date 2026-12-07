@@ -136,6 +136,15 @@ public class BST<Key extends Comparable<Key>, Value> {
         return x;
     }
 
+    public int height() {
+        return height(root);
+    }
+
+    private int height(Node x) {
+        if (x == null) return -1;
+        return 1 + Math.max(height(x.left), height(x.right));
+    }
+
     public static void main(String[] args) {
         BST<Integer, String> bst = new BST<>();
         System.out.println(bst.isEmpty());
